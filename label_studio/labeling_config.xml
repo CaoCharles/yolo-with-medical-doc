@@ -1,0 +1,13 @@
+<View>
+  <Image name="image" value="$image"/>
+  <RectangleLabels name="label" toName="image">
+    <Label value="hospital_name" background="#3B82F6"/>
+    <Label value="patient_name" background="#EF4444"/>
+    <Label value="diagnosis" background="#10B981"/>
+    <Label value="date_field" background="#F59E0B"/>
+    <Label value="amount" background="#8B5CF6"/>
+    <Label value="doctor_signature" background="#EC4899"/>
+    <Label value="stamp" background="#06B6D4"/>
+    <Label value="table" background="#84CC16"/>
+  </RectangleLabels>
+</View>

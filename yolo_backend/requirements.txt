@@ -1,0 +1,24 @@
+# YOLO ML Backend Dependencies
+# For M1 Mac (ARM64) compatible
+
+# Label Studio ML Backend SDK
+label-studio-ml>=1.0.9
+
+# Ultralytics YOLO
+ultralytics>=8.3.0
+
+# Web framework (version managed by label-studio-ml)
+gunicorn>=21.0.0
+
+# Required by label-studio-ml
+rq>=1.15.0
+
+# Image processing
+Pillow>=10.0.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0
+

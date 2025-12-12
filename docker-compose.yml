@@ -1,0 +1,59 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: medical-labeling-db
+    environment:
+      POSTGRES_USER: labelstudio
+      POSTGRES_PASSWORD: labelstudio
+      POSTGRES_DB: labelstudio
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U labelstudio" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Label Studio - Annotation Frontend
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: medical-labeling-studio
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/upload:/label-studio/data/upload
+      - ./data/export:/label-studio/data/export
+    environment:
+      - DJANGO_DB=default
+      - POSTGRE_NAME=labelstudio
+      - POSTGRE_USER=labelstudio
+      - POSTGRE_PASSWORD=labelstudio
+      - POSTGRE_HOST=postgres
+      - POSTGRE_PORT=5432
+      - LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true
+      - LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=/label-studio/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # YOLO ML Backend - Auto Prediction
+  ml-backend:
+    build:
+      context: ./yolo_backend
+      dockerfile: Dockerfile
+    container_name: medical-labeling-ml
+    ports:
+      - "9095:9090"
+    volumes:
+      - ./yolo_backend/weights:/app/weights
+      - ./data/upload:/label-studio/data/upload:ro
+    environment:
+      - LABEL_STUDIO_URL=http://label-studio:8080
+      - LABEL_STUDIO_API_KEY=
+      - LOG_LEVEL=INFO
+    depends_on:
+      - label-studio
+    restart: unless-stopped

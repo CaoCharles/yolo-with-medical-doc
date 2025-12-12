@@ -1,0 +1,19 @@
+# YOLO 資料集設定檔
+# 此為範例，請在執行 prepare_dataset.py 後更新路徑
+
+path: ./dataset
+train: images/train
+val: images/val
+
+# 類別定義 (與 Label Studio 標籤對應)
+names:
+  0: 醫療院所名稱
+  1: 患者姓名
+  2: 就診日期
+  3: 診斷
+  4: 處方藥品
+  5: 費用
+  6: 醫師簽章
+  7: 其他重要資訊
+
+nc: 8  # 類別數量
